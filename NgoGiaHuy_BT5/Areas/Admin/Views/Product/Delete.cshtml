@@ -1,0 +1,35 @@
+﻿@model NgoGiaHuy_BT5.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa Sản Phẩm";
+}
+
+<h1 class="text-danger">Xóa Sản Phẩm</h1>
+<h3>Bạn có chắc chắn muốn xóa vĩnh viễn sản phẩm này không?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Tên Sản Phẩm</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Giá Sản Phẩm</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+        <dt class="col-sm-3">Thuộc Danh Mục</dt>
+        <dd class="col-sm-9">@Model.Category?.Name</dd>
+        
+        <dt class="col-sm-3">Hình Ảnh</dt>
+        <dd class="col-sm-9">
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <img src="@Model.Images.First().Url" width="150" class="img-thumbnail" />
+            }
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Xác Nhận Xóa</button> |
+        <a asp-action="Index" class="btn btn-secondary">Hủy Bỏ</a>
+    </form>
+</div>
